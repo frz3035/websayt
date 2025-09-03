@@ -1,0 +1,737 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hidden Investigations — Mini CTF · Sept 5, 2025</title>
+  <meta name="description" content="Join Hidden Investigations for a beginner-friendly mini CTF on Friday, September 5, 2025 from 7–11 PM (UTC+6). ~5+ challenges, 4 hours, solo play, prizes & certificates." />
+  <meta name="theme-color" content="#FFD400" />
+  <meta property="og:title" content="Hidden Investigations — Mini CTF · Sept 5, 2025" />
+  <meta property="og:description" content="Beginner-friendly, 4 hours, ~5+ challenges, solo, prizes: ZoomEye & DarkEye 7-day coupons + recognition certificates." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/hi-logo.svg" />
+  <link rel="icon" href="assets/hi-logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    /* Hidden Investigations — Mini CTF
+       Theme: Black × Yellow
+       Mobile-first, responsive layout
+    */
+    :root{
+      --bg:#0b0b0b;
+      --panel:#111214;
+      --text:#f2f2f2;
+      --muted:#b9b9b9;
+      --accent:#ffd400;
+      --accent-ink:#111;
+      --border: rgba(255,255,255,0.08);
+      --shadow: 0 10px 30px rgba(0,0,0,0.35);
+      --transition: all 0.3s ease;
+    }
+
+    *{ box-sizing:border-box }
+    html{ scroll-behavior:smooth }
+    body{
+      margin:0;
+      color:var(--text);
+      background: radial-gradient(1200px 500px at 50% -10%, rgba(255,212,0,0.08), transparent 60%),
+                  linear-gradient(#0b0b0b, #0b0b0b);
+      font: 16px/1.6 "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Change all links to yellow */
+    a {
+      color: var(--accent);
+    }
+
+    .container{
+      width:100%;
+      max-width:1100px;
+      margin:auto;
+      padding: clamp(16px, 4vw, 24px);
+    }
+
+    .site-header{
+      position:sticky; top:0; z-index:50;
+      background: rgba(11,11,11,0.6);
+      backdrop-filter: blur(8px);
+      border-bottom:1px solid var(--border);
+      transition: var(--transition);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between; gap:16px;
+      padding: 15px 0;
+    }
+    .brand{ display:flex; align-items:center; gap:10px; text-decoration:none; }
+    .brand-text{ color:var(--text); font-weight:800; letter-spacing:0.2px; }
+    .nav-links{
+      list-style:none; display:flex; gap:10px; margin:0; padding:0;
+      transition: var(--transition);
+    }
+    .nav-links a{
+      display:inline-block; padding:10px 16px; text-decoration:none; color:var(--text);
+      border-radius:12px; transition: var(--transition);
+    }
+    .nav-links a:hover{ background:rgba(255,255,255,0.06); transform: translateY(-2px); }
+
+    .hamburger{
+      display:none; background:none; border:0; padding:12px; border-radius:10px;
+      cursor: pointer; transition: var(--transition); z-index: 100;
+    }
+    .hamburger:hover { background: rgba(255,255,255,0.05); }
+    .hamburger span{ 
+      display:block; width:26px; height:2px; background:var(--text); margin:6px 0; 
+      transition: var(--transition); transform-origin: center;
+    }
+    .hamburger.active span:nth-child(1) {
+      transform: translateY(8px) rotate(45deg);
+    }
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+    }
+    .hamburger.active span:nth-child(3) {
+      transform: translateY(-8px) rotate(-45deg);
+    }
+    #navMenu[hidden]{ display:none }
+
+    /* Buttons */
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      padding:12px 20px; border-radius:14px; text-decoration:none; cursor:pointer;
+      border:1px solid var(--border); color:var(--text); background:transparent; 
+      transition: var(--transition); font-weight: 500;
+      min-height: 44px; /* Better touch target */
+    }
+    .btn:hover{ transform:translateY(-2px); box-shadow: 0 6px 12px rgba(0,0,0,0.2); }
+    .btn:active{ transform:translateY(0) }
+    .btn-accent{
+      background: var(--accent); color:var(--accent-ink); border-color: rgba(0,0,0,0.25); font-weight:700;
+      box-shadow: var(--shadow);
+    }
+    .btn-ghost{ border-color: rgba(255,212,0,0.4); color:var(--text) }
+    .btn-lg{ padding:16px 24px; font-size:1.05rem; min-height: 52px; }
+
+    /* Hero */
+    .hero{
+      display:grid; grid-template-columns: 1fr; align-items:center; 
+      min-height: clamp(60vh, 85svh, 78vh); padding: 2rem 0;
+    }
+    .hero-copy h1{
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      line-height:1.15; margin: 12px 0 16px;
+    }
+    .spark{ color: var(--accent); text-shadow: 0 0 20px rgba(255,212,0,0.25) }
+    .lede{ color: var(--muted); font-size: clamp(1.05rem, 2.5vw, 1.25rem); margin-bottom: 1.5rem; }
+    .actions{ display:flex; gap:16px; margin:24px 0 16px; flex-wrap: wrap; }
+
+    .countdown{
+      display:flex; gap:12px; margin:24px 0 8px; flex-wrap: wrap;
+    }
+    .cd-item{
+      background:var(--panel); border:1px solid var(--border); border-radius:14px; 
+      padding:14px 16px; text-align:center; min-width: 80px; flex: 1;
+    }
+    .cd-item span{
+      display:block; font-variant-numeric: tabular-nums; font-weight:800; 
+      font-size: clamp(1.4rem, 4vw, 2.2rem);
+    }
+    .cd-item label{ display:block; color:var(--muted); font-size:.85rem; margin-top:4px }
+    .hint{ color:var(--muted); margin-top:12px; font-size: 0.9rem; }
+
+    /* Sections */
+    .section{ padding: 40px 0; }
+    .section h2{ 
+      font-size: clamp(1.6rem, 4vw, 2.4rem); 
+      margin-bottom: 1.5rem;
+    }
+    .grid{
+      display:grid; gap:20px;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+      margin-top:20px;
+    }
+    .card{
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px 20px;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+    }
+    .prizes .card{ border-color: rgba(255,212,0,0.35) }
+
+    .cta{ display:flex; gap:20px; align-items:center; flex-wrap:wrap; margin-top:24px; }
+    .small{ color:var(--muted); font-size:.95rem; line-height: 1.5; }
+
+    /* Footer */
+    .site-footer{
+      border-top:1px solid var(--border);
+      margin-top: 40px; background:#0a0a0a;
+      padding: 40px 0 0;
+    }
+    .footer-grid{
+      display:grid; gap:30px; 
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+      margin-bottom: 30px;
+    }
+    .footer-grid .links{ display:flex; flex-wrap:wrap; gap:16px; }
+    .footer-grid a{ color:var(--accent); text-decoration:none; transition: var(--transition); }
+    .footer-grid a:hover{ color:var(--text); transform: translateY(-2px); }
+    .brand-row{ display:flex; align-items:center; gap:12px; margin-bottom: 12px; }
+    .muted{ color:var(--muted); line-height: 1.6; }
+    .copy{ text-align:center; color:var(--muted); padding:20px 0; }
+
+    /* Team */
+    .team .person{ display:flex; align-items:center; gap:18px; }
+    .team .person .p-meta h3{ margin:0 0 6px; font-size:1.1rem; }
+    .team .person .role{ margin:0; color:var(--muted); font-size:.95rem; }
+    .avatar{
+      width:70px; height:70px; border-radius:999px; background: radial-gradient(circle at 30% 30%, #ffe36a, var(--accent));
+      border:1px solid rgba(255,255,255,0.1);
+      box-shadow: var(--shadow);
+      display:grid; place-items:center; position:relative; overflow:hidden;
+      flex-shrink: 0;
+    }
+    .avatar::after{
+      content: attr(data-initials);
+      font-weight:800; letter-spacing:.5px;
+      color: var(--accent-ink);
+      background: rgba(0,0,0,0.08);
+      padding:.1em .25em; border-radius:6px;
+    }
+
+    /* Avatar with photo (keeps yellow ring) */
+    .avatar.has-photo{
+      background: linear-gradient(180deg, var(--accent), #ffc000);
+      padding: 3px; /* ring thickness */
+    }
+    .avatar.has-photo .avatar-img{
+      width: 100%;
+      height: 100%;
+      border-radius: inherit;
+      object-fit: cover;
+      display: block;
+      background: #222;
+    }
+    .avatar.has-photo::after{ content: none; }
+
+    /* FAQ */
+    details {
+      margin-bottom: 1.2rem;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.2rem;
+      background: var(--panel);
+      transition: var(--transition);
+    }
+    details[open] {
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+    summary {
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0.5rem 0;
+    }
+    details[open] summary {
+      margin-bottom: 1.2rem;
+    }
+    details p {
+      margin: 0;
+      line-height: 1.6;
+    }
+    details a {
+      color: var(--accent);
+    }
+
+    /* Responsive improvements */
+    @media (max-width: 968px) {
+      .hero-copy h1 {
+        font-size: clamp(1.8rem, 6vw, 2.8rem);
+      }
+      
+      .actions {
+        flex-direction: row;
+      }
+      
+      .countdown {
+        gap: 10px;
+      }
+      
+      .cd-item {
+        min-width: 70px;
+        padding: 12px 14px;
+      }
+    }
+
+    @media (max-width: 768px){
+      .hamburger{ 
+        display: flex; 
+        flex-direction: column;
+        justify-content: center;
+      }
+      
+      .nav-links{
+        position: fixed; 
+        top: 0;
+        right: -100%;
+        width: 280px;
+        height: 100vh;
+        background: var(--panel); 
+        border-left: 1px solid var(--border);
+        padding: 80px 20px 30px;
+        flex-direction: column; 
+        gap: 10px;
+        transition: right 0.3s ease;
+        box-shadow: -10px 0 30px rgba(0,0,0,0.3);
+      }
+      
+      .nav-links.active{ 
+        right: 0;
+      }
+      
+      .nav-links a {
+        padding: 14px 18px;
+        border-radius: 10px;
+        font-size: 1.1rem;
+      }
+      
+      .actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      
+      .btn {
+        width: 100%;
+        text-align: center;
+      }
+      
+      .countdown {
+        justify-content: space-between;
+      }
+      
+      .cd-item {
+        flex: 0 0 calc(25% - 10px);
+        min-width: 60px;
+      }
+      
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+      }
+      
+      .footer-grid .links {
+        flex-direction: column;
+        gap: 12px;
+      }
+    }
+
+    @media (max-width: 560px){
+      .container {
+        padding: clamp(12px, 3vw, 20px);
+      }
+      
+      .hero {
+        min-height: 70svh;
+        padding: 1.5rem 0;
+      }
+      
+      .hero-copy h1 {
+        font-size: 1.8rem;
+      }
+      
+      .lede {
+        font-size: 1.1rem;
+      }
+      
+      .section {
+        padding: 30px 0;
+      }
+      
+      .section h2 {
+        font-size: 1.7rem;
+      }
+      
+      .card {
+        padding: 20px 16px;
+      }
+      
+      .card h3 {
+        font-size: 1.2rem;
+      }
+      
+      .card p {
+        font-size: 1.05rem;
+      }
+      
+      .team .person {
+        flex-direction: column;
+        text-align: center;
+        gap: 14px;
+      }
+      
+      .avatar {
+        width: 80px;
+        height: 80px;
+      }
+      
+      .cta {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 16px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .countdown {
+        gap: 8px;
+      }
+      
+      .cd-item {
+        flex: 0 0 calc(50% - 8px);
+        margin-bottom: 8px;
+      }
+      
+      .brand-text {
+        font-size: 0.9rem;
+      }
+    }
+
+    /* Motion preference */
+    @media (prefers-reduced-motion: reduce){
+      *{ 
+        transition: none !important; 
+        animation: none !important;
+      }
+      html {
+        scroll-behavior: auto;
+      }
+    }
+
+    /* Focus styles for accessibility */
+    button:focus-visible,
+    a:focus-visible,
+    summary:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Loading state for images */
+    .avatar-img {
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+    
+    .avatar-img.loaded {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="top">
+    <nav class="nav container" aria-label="Primary">
+      <a href="#top" class="brand">
+        <img src="assets/hi-logo.svg" alt="Hidden Investigations logo" width="36" height="36" />
+        <span class="brand-text">Hidden Investigations</span>
+      </a>
+
+      <button class="hamburger" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navMenu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-links" id="navMenu">
+        <li><a href="#details" class="nav-link">Details</a></li>
+        <li><a href="#prizes" class="nav-link">Prizes</a></li>
+        <li><a href="#faq" class="nav-link">FAQ</a></li>
+        <li><a href="#register" class="btn btn-accent">Register</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <div class="hero-copy">
+        <h1><span class="spark">Mini CTF</span> — Friday, Sept&nbsp;5, 2025</h1>
+        <p class="lede">
+          7:00–11:00 PM (UTC+6) · 4 hours · ~5+ challenges · Solo · Beginner‑friendly
+        </p>
+
+        <div class="actions">
+          <a class="btn btn-accent" href="#register">Register Now</a>
+          <button class="btn btn-ghost" id="addCalBtn" type="button">Add to Calendar</button>
+        </div>
+
+        <div class="countdown" role="timer" aria-live="polite">
+          <div class="cd-item"><span id="cd-days">00</span><label>Days</label></div>
+          <div class="cd-item"><span id="cd-hours">00</span><label>Hours</label></div>
+          <div class="cd-item"><span id="cd-mins">00</span><label>Mins</label></div>
+          <div class="cd-item"><span id="cd-secs">00</span><label>Secs</label></div>
+        </div>
+        <p class="hint">Countdown targets your local clock for <b>Sept 5, 2025 19:00 (UTC+6)</b>.</p>
+      </div>
+    </section>
+
+    <section id="details" class="section container">
+      <h2>Event Details</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Date & Time</h3>
+          <p><b>Friday, Sept 5, 2025</b><br/>Start: <b>7:00 PM</b> · End: <b>11:00 PM</b><br/><small>Timezone: <b>UTC+6</b></small></p>
+        </article>
+        <article class="card">
+          <h3>Format</h3>
+          <p><b>Solo</b> competition · Beginner friendly.</p>
+        </article>
+        <article class="card">
+          <h3>Challenges</h3>
+          <p>Approximately <b>5+</b> challenges across multiple categories.</p>
+        </article>
+        <article class="card">
+          <h3>Duration</h3>
+          <p><b>4 hours</b> total. Steady pace. Build confidence.</p>
+        </article>
+        <article class="card">
+          <h3>Categories</h3>
+          <p>Expect a mix (e.e., Web, Crypto, Forensics, OSINT, Misc).</p>
+        </article>
+        <article class="card">
+          <h3>Audience</h3>
+          <p>Designed for <b>beginners</b> but fun for <b>all skill levels.</b></p>
+        </article>
+      </div>
+    </section>
+
+    <section id="prizes" class="section container">
+      <h2>Prizes & Perks</h2>
+      <div class="grid prizes">
+        <article class="card">
+          <h3>Coupons</h3>
+          <p><b>7‑day coupon</b> for <b>ZoomEye</b> &amp; <b>DarkEye</b> to all participants.</p>
+        </article>
+        <article class="card">
+          <h3>Certificates</h3>
+          <p><b>Recognition certificates</b> for top performers from Hidden Investigations.</p>
+        </article>
+        <article class="card">
+          <h3>Bragging Rights</h3>
+          <p>Sharpen your skills, show your rank, and join the community.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="register" class="section container">
+      <h2>Register</h2>
+      <p>Registration is quick—reserve your spot:</p>
+      <div class="cta">
+        <a class="btn btn-accent btn-lg" href="https://discord.gg/rD2gHUWJhf" target="_blank" rel="noopener">Join Competition</a>
+        <p class="small">No team needed. <b>Solo</b> play only. Link is a placeholder—replace with your actual form.</p>
+      </div>
+    </section>
+
+    <section id="faq" class="section container">
+      <h2>FAQ</h2>
+      <details>
+        <summary>Who can join?</summary>
+        <p>Anyone! The event targets beginners, but all are welcome.</p>
+      </details>
+      <details>
+        <summary>What tools do I need?</summary>
+        <p>A modern browser and your usual CTF toolkit. Headphones recommended for sanity. 🙂</p>
+      </details>
+      <details>
+        <summary>How do I get the coupons/certificates?</summary>
+        <p>Coupons are provided after participation; certificates are awarded to top performers post‑event.</p>
+      </details>
+      <details>
+        <summary>Is there a Discord/announcement channel?</summary>
+        <p>Yes, we have & recomended to join in our <a href="https://discord.gg/rD2gHUWJhf" target="_blank" rel="noopener noreferrer" > Discord </a></p>
+      </details>
+    </section>
+  </main>
+
+  
+    <section id="team" class="section container">
+      <h2>Team</h2>
+      <p class="muted">The crew making this mini CTF possible.</p>
+      <div class="grid team">
+        <article class="card person">
+          <div class="avatar has-photo">
+            <img class="avatar-img" src="assets/team/sakibul.webp" alt="Sakibul Ali Khan" loading="lazy" onload="this.classList.add('loaded')"/>
+          </div>
+          <div class="p-meta">
+            <h3>Sakibul Ali Khan</h3>
+            <p class="role">Lead & Organizer</p>
+          </div>
+        </article>
+
+        <article class="card person">
+          <div class="avatar has-photo">
+            <img class="avatar-img" src="assets/team/harry.webp" alt="Harry Athwal" loading="lazy" onload="this.classList.add('loaded')"/>
+          </div>
+          <div class="p-meta">
+            <h3>Harry Athwal</h3>
+            <p class="role">Challenge Creator</p>
+          </div>
+        </article>
+
+        <article class="card person">
+          <div class="avatar has-photo">
+            <img class="avatar-img" src="assets/team/omar.webp" alt="Omar Goda" loading="lazy" onload="this.classList.add('loaded')"/>
+          </div>
+          <div class="p-meta">
+            <h3>Omar Goda</h3>
+            <p class="role">Challenge Creator</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="brand-row">
+          <img src="assets/hi-logo.svg" alt="" width="32" height="32" />
+          <strong>Hidden Investigations</strong>
+        </div>
+        <p class="muted">Since, 2022-2025 <a href="https://hiddeninvestigations.net/" target="_blank" rel="noopener noreferrer" > Hidden Investigations </a> — Tailored by security researchers.</p>
+      </div>
+      <div class="links">
+        <a href="#top">Home</a>
+        <a href="#details">Details</a>
+        <a href="#prizes">Prizes</a>
+        <a href="#register">Register</a>
+        <a href="#faq">FAQ</a>
+      </div>
+    </div>
+    <p class="copy">© 2025 <a href="https://hiddeninvestigations.net/" target="_blank" rel="noopener noreferrer" > Hidden Investigations </a> — Mini CTF</p>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const navToggle = document.getElementById('navToggle');
+    const navMenu = document.getElementById('navMenu');
+    const navLinks = document.querySelectorAll('.nav-link');
+    
+    if (navToggle && navMenu){
+      navToggle.addEventListener('click', () => {
+        const open = !navMenu.classList.contains('active');
+        navMenu.classList.toggle('active');
+        navToggle.classList.toggle('active');
+        navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        
+        // Prevent body scrolling when menu is open
+        document.body.style.overflow = open ? 'hidden' : '';
+      });
+      
+      // Close menu when clicking on links
+      navLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          navMenu.classList.remove('active');
+          navToggle.classList.remove('active');
+          navToggle.setAttribute('aria-expanded', 'false');
+          document.body.style.overflow = '';
+        });
+      });
+      
+      // Close menu when clicking outside
+      document.addEventListener('click', (e) => {
+        if (navMenu.classList.contains('active') && 
+            !navMenu.contains(e.target) && 
+            !navToggle.contains(e.target)) {
+          navMenu.classList.remove('active');
+          navToggle.classList.remove('active');
+          navToggle.setAttribute('aria-expanded', 'false');
+          document.body.style.overflow = '';
+        }
+      });
+    }
+
+    // Countdown to Sept 5, 2025 19:00 (UTC+6)
+    const t = new Date('2025-09-05T19:00:00+06:00').getTime();
+    const dEl = document.getElementById('cd-days');
+    const hEl = document.getElementById('cd-hours');
+    const mEl = document.getElementById('cd-mins');
+    const sEl = document.getElementById('cd-secs');
+
+    function pad(n){ return String(n).padStart(2,'0') }
+    function tick(){
+      const now = Date.now();
+      let diff = Math.max(0, t - now);
+      const days = Math.floor(diff / (1000*60*60*24)); diff -= days*(1000*60*60*24);
+      const hours = Math.floor(diff / (1000*60*60)); diff -= hours*(1000*60*60);
+      const mins = Math.floor(diff / (1000*60)); diff -= mins*(1000*60);
+      const secs = Math.floor(diff / 1000);
+      if(dEl){ dEl.textContent = pad(days) }
+      if(hEl){ hEl.textContent = pad(hours) }
+      if(mEl){ mEl.textContent = pad(mins) }
+      if(sEl){ sEl.textContent = pad(secs) }
+    }
+    tick();
+    setInterval(tick, 1000);
+
+    // "Add to Calendar" (ICS) generator
+    // Local event: 2025-09-05 19:00 to 23:00 UTC+6 => 13:00 to 17:00 UTC
+    function toICSDate(dt){
+      // dt as Date in UTC -> YYYYMMDDTHHMMSSZ
+      const y = dt.getUTCFullYear();
+      const M = String(dt.getUTCMonth()+1).padStart(2,'0');
+      const D = String(dt.getUTCDate()).padStart(2,'0');
+      const h = String(dt.getUTCHours()).padStart(2,'0');
+      const m = String(dt.getUTCMinutes()).padStart(2,'0');
+      const s = String(dt.getUTCSeconds()).padStart(2,'0');
+      return `${y}${M}${D}T${h}${m}${s}Z`;
+    }
+
+    const addBtn = document.getElementById('addCalBtn');
+    if (addBtn){
+      addBtn.addEventListener('click', () => {
+        // Start/end in UTC
+        const startUTC = new Date('2025-09-05T13:00:00Z');
+        const endUTC   = new Date('2025-09-05T17:00:00Z');
+        const stamp = toICSDate(new Date());
+        const ics = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'PRODID:-//Hidden Investigations//Mini CTF//EN',
+          'BEGIN:VEVENT',
+          `UID:mini-ctf-2025-0905@hiddeninvestigations`,
+          `DTSTAMP:${stamp}`,
+          `DTSTART:${toICSDate(startUTC)}`,
+          `DTEND:${toICSDate(endUTC)}`,
+          'SUMMARY:Hidden Investigations — Mini CTF',
+          'DESCRIPTION:Beginner-friendly, solo competition. ~5+ challenges. 7–11 PM (UTC+6).',
+          'LOCATION:Online',
+          'END:VEVENT',
+          'END:VCALENDAR'
+        ].join('\r\n');
+
+        const blob = new Blob([ics], {type:'text/calendar'});
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'hidden-investigations-mini-ctf.ics';
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(()=>{ URL.revokeObjectURL(url); a.remove(); }, 0);
+      });
+    }
+    
+    // Header scroll effect
+    window.addEventListener('scroll', () => {
+      const header = document.querySelector('.site-header');
+      if (window.scrollY > 50) {
+        header.style.background = 'rgba(11,11,11,0.6)';
+        header.style.boxShadow = '0 5px 20px rgba(0,0,0,0.2)';
+      } else {
+        header.style.background = 'rgba(11,11,11,0.7)';
+        header.style.boxShadow = 'none';
+      }
+    });
+  </script>
+</body>
+</html>
